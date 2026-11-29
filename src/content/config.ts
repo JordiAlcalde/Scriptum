@@ -35,6 +35,7 @@ const relatsCollection = defineCollection({
     estat: z.enum(['en-curs', 'acabat']).optional(),
     publicacio: z.enum(['completa', 'entregues']).optional(),
     portada: z.string().optional(),
+    'imatge-capitol': z.string().optional(),
     descripcioLlibre: z.string().optional(),
     data: z.date(),
     sinopsi: z.string().optional(),

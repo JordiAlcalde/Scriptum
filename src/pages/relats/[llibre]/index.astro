@@ -157,6 +157,7 @@ const bookLangBadge = getLangBadge(idioma);
                 const label = getItemLabel(item);
                 const isBlank = isBlankPageType(item.data.tipus);
                 const readingTime = getItemReadingTime(item);
+                const chapterThumb = item.data['imatge-capitol']?.trim();
 
                 return isBlank ? (
                   <a
@@ -192,43 +193,56 @@ const bookLangBadge = getLangBadge(idioma);
                   <a
                     data-chapter-row={itemSlug}
                     href={`/relats/${llibreId}/${itemSlug}`}
-                    class="group p-5 rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] hover:border-[var(--accent)] transition-all flex items-center justify-between gap-4 shadow-2xs"
+                    class="group p-4 sm:p-5 rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] hover:border-[var(--accent)] transition-all flex items-center justify-between gap-4 shadow-2xs"
                   >
-                    <div class="space-y-1">
-                      <div class="flex items-center gap-2 text-xs font-mono text-[var(--accent)] flex-wrap">
-                        <span>{label}</span>
-                        {isSerialized && (
-                          <>
-                            <span>·</span>
-                            <span class="text-[var(--text-muted)]">{formatDateDMY(item.data.data)}</span>
-                          </>
-                        )}
-                        {readingTime && (
-                          <>
-                            <span>·</span>
-                            <span class="text-[var(--text-muted)]">{readingTime}</span>
-                          </>
-                        )}
-                        {item.data.esborrany && (
-                          <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 border border-amber-600/30 font-semibold">
-                            📝 Esborrany
-                          </span>
-                        )}
-                        <span data-bookmark-badge class="hidden text-[10px] px-2 py-0.5 rounded-full bg-[var(--accent)]/15 text-[var(--accent)] font-semibold">
-                          🔖 Punt de llibre
-                        </span>
-                        <span data-read-badge class="hidden text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-600/20">
-                          ✓ Llegit
-                        </span>
-                      </div>
-                      <h3 class="font-display font-bold text-lg text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
-                        {item.data.title}
-                      </h3>
-                      {item.data.sinopsi && (
-                        <p class="text-xs text-[var(--text-muted)] font-serif line-clamp-1">
-                          {item.data.sinopsi}
-                        </p>
+                    <div class="flex items-center gap-4 min-w-0 flex-1">
+                      {chapterThumb && (
+                        <div class="w-20 h-16 sm:w-24 sm:h-20 rounded-xl overflow-hidden border border-[var(--border-color)] bg-[var(--bg-main)] shrink-0 shadow-2xs">
+                          <img
+                            src={chapterThumb}
+                            alt={item.data.title}
+                            loading="lazy"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        </div>
                       )}
+
+                      <div class="space-y-1 min-w-0">
+                        <div class="flex items-center gap-2 text-xs font-mono text-[var(--accent)] flex-wrap">
+                          <span>{label}</span>
+                          {isSerialized && (
+                            <>
+                              <span>·</span>
+                              <span class="text-[var(--text-muted)]">{formatDateDMY(item.data.data)}</span>
+                            </>
+                          )}
+                          {readingTime && (
+                            <>
+                              <span>·</span>
+                              <span class="text-[var(--text-muted)]">{readingTime}</span>
+                            </>
+                          )}
+                          {item.data.esborrany && (
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 border border-amber-600/30 font-semibold">
+                              📝 Esborrany
+                            </span>
+                          )}
+                          <span data-bookmark-badge class="hidden text-[10px] px-2 py-0.5 rounded-full bg-[var(--accent)]/15 text-[var(--accent)] font-semibold">
+                            🔖 Punt de llibre
+                          </span>
+                          <span data-read-badge class="hidden text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-600/20">
+                            ✓ Llegit
+                          </span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                          {item.data.title}
+                        </h3>
+                        {item.data.sinopsi && (
+                          <p class="text-xs text-[var(--text-muted)] font-serif line-clamp-1">
+                            {item.data.sinopsi}
+                          </p>
+                        )}
+                      </div>
                     </div>
 
                     <span class="text-xs font-sans font-semibold text-[var(--accent)] group-hover:translate-x-1 transition-transform shrink-0">
