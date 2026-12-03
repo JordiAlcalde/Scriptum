@@ -3,6 +3,7 @@ title: "Pròleg"
 llibre: "Quadern de taller"
 llibreId: "quadern-de-taller"
 tipus: "proleg"
+descripcioLlibre: "Memòria il·lustrada de mig segle d'invents, fustes, eines i petits reptes de taller. Un recull cronològic dels estris, enginys i projectes que he anat ideant i construint al llarg de més de cinquanta anys."
 ordre: 0
 data: 2024-03-15
 estat: en-curs
