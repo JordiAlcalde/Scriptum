@@ -11,6 +11,14 @@ interface NavTarget {
   label?: string;
 }
 
+interface ChapterNavItem {
+  slug: string;
+  label: string;
+  title: string;
+  seccio?: string;
+  esborrany?: boolean;
+}
+
 interface Props {
   title: string;
   llibre: string;
@@ -25,6 +33,7 @@ interface Props {
   bookStatus?: BookStatus;
   idioma?: string;
   esborrany?: boolean;
+  chapters?: ChapterNavItem[];
   prevChapter?: NavTarget | null;
   nextChapter?: NavTarget | null;
 }
@@ -43,6 +52,7 @@ const {
   bookStatus = 'en-curs',
   idioma,
   esborrany = false,
+  chapters = [],
   prevChapter,
   nextChapter,
 } = Astro.props;
@@ -55,7 +65,13 @@ const langBadge = getLangBadge(idioma);
 
 <BaseLayout title={`${title} — ${llibre} | Scriptum`} description={sinopsi}>
   <!-- Barra Superior de Controls del Lector -->
-  <ReaderControls llibreTitol={llibre} llibreId={llibreId} itemLabel={itemLabel} />
+  <ReaderControls
+    llibreTitol={llibre}
+    llibreId={llibreId}
+    itemLabel={itemLabel}
+    currentSlug={itemSlug}
+    chapters={chapters}
+  />
 
   <!-- Espai de Lectura Editorial -->
   <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16">

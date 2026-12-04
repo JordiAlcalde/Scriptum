@@ -22,6 +22,13 @@ export async function getStaticPaths() {
     const items = sortBookItems(allRelats.filter((r) => r.data.llibreId === bId));
     const bookStatus = getBookStatus(items);
     const isSerialized = isBookSerialized(items, bookStatus);
+    const bookChapters = items.map((entry) => ({
+      slug: getItemSlug(entry),
+      label: getItemLabel(entry),
+      title: entry.data.title,
+      seccio: entry.data.seccio,
+      esborrany: entry.data.esborrany,
+    }));
 
     items.forEach((item, idx) => {
       const itemSlug = getItemSlug(item);
@@ -36,6 +43,7 @@ export async function getStaticPaths() {
           itemLabel: getItemLabel(item),
           itemDate: isSerialized ? formatDateDMY(item.data.data) : undefined,
           bookStatus,
+          chapters: bookChapters,
           prevChapter: prevItem
             ? {
                 title: prevItem.data.title,
@@ -58,7 +66,7 @@ export async function getStaticPaths() {
   return paths;
 }
 
-const { chapter, itemSlug, itemLabel, itemDate, bookStatus, prevChapter, nextChapter } = Astro.props;
+const { chapter, itemSlug, itemLabel, itemDate, bookStatus, chapters, prevChapter, nextChapter } = Astro.props;
 const { Content } = await chapter.render();
 ---
 
@@ -76,6 +84,7 @@ const { Content } = await chapter.render();
   bookStatus={bookStatus}
   idioma={chapter.data.idioma}
   esborrany={chapter.data.esborrany}
+  chapters={chapters}
   prevChapter={prevChapter}
   nextChapter={nextChapter}
 >

@@ -7,6 +7,9 @@ import { isVisibleEntry } from '../../utils/drafts';
 
 const allRelats = await getCollection('relats', isVisibleEntry);
 const booksList = groupBooks(allRelats);
+const totalCount = booksList.length;
+const completedCount = booksList.filter((b) => b.estat === 'acabat').length;
+const inProgressCount = booksList.filter((b) => b.estat === 'en-curs').length;
 ---
 
 <BaseLayout title="Llibres i relats | Scriptum" description="Totes les novel·les, sèries i relats organitzats per capítols a Scriptum.">
@@ -23,47 +26,93 @@ const booksList = groupBooks(allRelats);
       </p>
     </header>
 
-    {booksList.length > 1 && (
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
-          Ordenar obres ({booksList.length})
-        </span>
+    {booksList.length > 0 && (
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
+            Estat de l'obra
+          </span>
 
-        <div
-          id="books-sort-controls"
-          class="flex items-center gap-2 flex-wrap"
-          role="group"
-          aria-label="Ordenar llibres"
-        >
-          <button
-            type="button"
-            data-sort="date-desc"
-            class="book-sort-btn text-xs font-mono px-3 py-1.5 rounded-full border transition-all cursor-pointer bg-[var(--accent)] text-white border-[var(--accent)] font-semibold"
+          <div
+            id="books-status-controls"
+            class="flex items-center gap-2 flex-wrap"
+            role="group"
+            aria-label="Filtrar obres per estat"
           >
-            Data ↓ (més recents)
-          </button>
-          <button
-            type="button"
-            data-sort="date-asc"
-            class="book-sort-btn text-xs font-mono px-3 py-1.5 rounded-full border transition-all cursor-pointer bg-[var(--card-bg)] text-[var(--text-muted)] border-[var(--border-color)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-          >
-            Data ↑ (més antics)
-          </button>
-          <button
-            type="button"
-            data-sort="title-asc"
-            class="book-sort-btn text-xs font-mono px-3 py-1.5 rounded-full border transition-all cursor-pointer bg-[var(--card-bg)] text-[var(--text-muted)] border-[var(--border-color)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-          >
-            Títol A–Z
-          </button>
-          <button
-            type="button"
-            data-sort="title-desc"
-            class="book-sort-btn text-xs font-mono px-3 py-1.5 rounded-full border transition-all cursor-pointer bg-[var(--card-bg)] text-[var(--text-muted)] border-[var(--border-color)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-          >
-            Títol Z–A
-          </button>
+            <button
+              type="button"
+              data-status-filter="all"
+              aria-pressed="true"
+              class="book-status-btn text-xs font-mono px-3 py-1.5 rounded-full border transition-all cursor-pointer bg-[var(--accent)] text-white border-[var(--accent)] font-semibold"
+            >
+              Totes ({totalCount})
+            </button>
+            <button
+              type="button"
+              data-status-filter="acabat"
+              aria-pressed="false"
+              class="book-status-btn text-xs font-mono px-3 py-1.5 rounded-full border transition-all cursor-pointer bg-[var(--card-bg)] text-[var(--text-muted)] border-[var(--border-color)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              Obres completes ({completedCount})
+            </button>
+            <button
+              type="button"
+              data-status-filter="en-curs"
+              aria-pressed="false"
+              class="book-status-btn text-xs font-mono px-3 py-1.5 rounded-full border transition-all cursor-pointer bg-[var(--card-bg)] text-[var(--text-muted)] border-[var(--border-color)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              Obres en curs ({inProgressCount})
+            </button>
+          </div>
         </div>
+
+        {booksList.length > 1 && (
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border-color)]/60">
+            <span class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
+              Ordenar obres (<span id="books-visible-count">{totalCount}</span>)
+            </span>
+
+            <div
+              id="books-sort-controls"
+              class="flex items-center gap-2 flex-wrap"
+              role="group"
+              aria-label="Ordenar llibres"
+            >
+              <button
+                type="button"
+                data-sort="date-desc"
+                aria-pressed="true"
+                class="book-sort-btn text-xs font-mono px-3 py-1.5 rounded-full border transition-all cursor-pointer bg-[var(--accent)] text-white border-[var(--accent)] font-semibold"
+              >
+                Data ↓ (més recents)
+              </button>
+              <button
+                type="button"
+                data-sort="date-asc"
+                aria-pressed="false"
+                class="book-sort-btn text-xs font-mono px-3 py-1.5 rounded-full border transition-all cursor-pointer bg-[var(--card-bg)] text-[var(--text-muted)] border-[var(--border-color)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                Data ↑ (més antics)
+              </button>
+              <button
+                type="button"
+                data-sort="title-asc"
+                aria-pressed="false"
+                class="book-sort-btn text-xs font-mono px-3 py-1.5 rounded-full border transition-all cursor-pointer bg-[var(--card-bg)] text-[var(--text-muted)] border-[var(--border-color)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                Títol A–Z
+              </button>
+              <button
+                type="button"
+                data-sort="title-desc"
+                aria-pressed="false"
+                class="book-sort-btn text-xs font-mono px-3 py-1.5 rounded-full border transition-all cursor-pointer bg-[var(--card-bg)] text-[var(--text-muted)] border-[var(--border-color)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                Títol Z–A
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     )}
 
@@ -73,6 +122,7 @@ const booksList = groupBooks(allRelats);
           data-book-item
           data-title={book.titol}
           data-date={book.sortTimestamp}
+          data-status={book.estat}
         >
           <BookCard
             llibreId={book.id}
@@ -90,13 +140,69 @@ const booksList = groupBooks(allRelats);
         </div>
       ))}
     </div>
+
+    <div
+      id="books-empty-state"
+      class="hidden rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-8 text-center space-y-2"
+    >
+      <p class="font-display text-lg text-[var(--text-primary)]">
+        No hi ha cap obra en aquesta categoria.
+      </p>
+      <p class="font-serif text-sm text-[var(--text-muted)]">
+        Prova de seleccionar «Totes» per veure la biblioteca completa.
+      </p>
+    </div>
   </div>
 </BaseLayout>
 
 <script>
   const SORT_KEY = 'scriptum-books-sort';
+  const FILTER_KEY = 'scriptum-books-status-filter';
   const listEl = document.getElementById('books-list');
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.book-sort-btn');
+  const emptyStateEl = document.getElementById('books-empty-state');
+  const visibleCountEl = document.getElementById('books-visible-count');
+  const sortButtons = document.querySelectorAll<HTMLButtonElement>('.book-sort-btn');
+  const statusButtons = document.querySelectorAll<HTMLButtonElement>('.book-status-btn');
+
+  function setActiveClasses(buttons: NodeListOf<HTMLButtonElement>, activeValue: string, datasetKey: 'sort' | 'statusFilter') {
+    buttons.forEach((btn) => {
+      const isActive = btn.dataset[datasetKey] === activeValue;
+      btn.setAttribute('aria-pressed', String(isActive));
+      if (isActive) {
+        btn.classList.add('bg-[var(--accent)]', 'text-white', 'border-[var(--accent)]', 'font-semibold');
+        btn.classList.remove('bg-[var(--card-bg)]', 'text-[var(--text-muted)]', 'border-[var(--border-color)]');
+      } else {
+        btn.classList.remove('bg-[var(--accent)]', 'text-white', 'border-[var(--accent)]', 'font-semibold');
+        btn.classList.add('bg-[var(--card-bg)]', 'text-[var(--text-muted)]', 'border-[var(--border-color)]');
+      }
+    });
+  }
+
+  function applyFilter(status: string) {
+    if (!listEl) return;
+    const items = Array.from(listEl.querySelectorAll<HTMLElement>('[data-book-item]'));
+    let visibleCount = 0;
+
+    items.forEach((item) => {
+      const matches = status === 'all' || item.dataset.status === status;
+      item.classList.toggle('hidden', !matches);
+      if (matches) visibleCount++;
+    });
+
+    if (visibleCountEl) {
+      visibleCountEl.textContent = String(visibleCount);
+    }
+
+    if (emptyStateEl) {
+      emptyStateEl.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    setActiveClasses(statusButtons, status, 'statusFilter');
+
+    try {
+      localStorage.setItem(FILTER_KEY, status);
+    } catch {}
+  }
 
   function applySort(mode: string) {
     if (!listEl) return;
@@ -123,34 +229,37 @@ const booksList = groupBooks(allRelats);
 
     items.forEach((item) => listEl.appendChild(item));
 
-    buttons.forEach((btn) => {
-      const isActive = btn.dataset.sort === mode;
-      if (isActive) {
-        btn.classList.add('bg-[var(--accent)]', 'text-white', 'border-[var(--accent)]', 'font-semibold');
-        btn.classList.remove('bg-[var(--card-bg)]', 'text-[var(--text-muted)]', 'border-[var(--border-color)]');
-      } else {
-        btn.classList.remove('bg-[var(--accent)]', 'text-white', 'border-[var(--accent)]', 'font-semibold');
-        btn.classList.add('bg-[var(--card-bg)]', 'text-[var(--text-muted)]', 'border-[var(--border-color)]');
-      }
-    });
+    setActiveClasses(sortButtons, mode, 'sort');
 
     try {
       localStorage.setItem(SORT_KEY, mode);
     } catch {}
   }
 
-  buttons.forEach((btn) => {
+  statusButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const status = btn.dataset.statusFilter || 'all';
+      applyFilter(status);
+    });
+  });
+
+  sortButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const mode = btn.dataset.sort || 'date-desc';
       applySort(mode);
     });
   });
 
-  // Restaura l'últim ordre escollit pel lector
+  // Restaura l'últim filtre i ordre escollits pel lector
   try {
-    const saved = localStorage.getItem(SORT_KEY);
-    if (saved && ['date-desc', 'date-asc', 'title-asc', 'title-desc'].includes(saved)) {
-      applySort(saved);
+    const savedFilter = localStorage.getItem(FILTER_KEY);
+    if (savedFilter && ['all', 'acabat', 'en-curs'].includes(savedFilter)) {
+      applyFilter(savedFilter);
+    }
+
+    const savedSort = localStorage.getItem(SORT_KEY);
+    if (savedSort && ['date-desc', 'date-asc', 'title-asc', 'title-desc'].includes(savedSort)) {
+      applySort(savedSort);
     }
   } catch {}
 </script>

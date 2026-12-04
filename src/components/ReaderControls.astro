@@ -1,30 +1,152 @@
 ---
+interface ChapterNavItem {
+  slug: string;
+  label: string;
+  title: string;
+  seccio?: string;
+  esborrany?: boolean;
+}
+
 interface Props {
   llibreTitol?: string;
   llibreId?: string;
   itemLabel?: string;
+  currentSlug?: string;
+  chapters?: ChapterNavItem[];
 }
 
-const { llibreTitol, llibreId, itemLabel } = Astro.props;
+const { llibreTitol, llibreId, itemLabel, currentSlug, chapters = [] } = Astro.props;
+const hasDropdown = Boolean(llibreId && chapters.length > 1);
 ---
 
-<div class="sticky top-18 z-30 py-3 backdrop-blur-md bg-[var(--bg-main)]/95 border-b border-[var(--border-color)] transition-colors">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 text-xs font-sans">
+<div
+  id="reader-controls-bar"
+  data-book-id={llibreId}
+  class="sticky top-[57px] z-30 py-3 backdrop-blur-md bg-[var(--bg-main)]/95 border-b border-[var(--border-color)] transition-all duration-200 ease-out will-change-transform"
+>
+  <div class="relative max-w-4xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 text-xs font-sans">
     
-    <!-- Info del llibre / Peça -->
-    <div class="flex items-center gap-2 truncate">
+    <!-- Info del llibre / Selector desplegable de capítols -->
+    <div class="flex items-center gap-2 min-w-0">
       {llibreTitol && (
-        <a href={llibreId ? `/relats/${llibreId}` : '/relats'} class="text-[var(--text-muted)] hover:text-[var(--accent)] truncate transition-colors flex items-center gap-1 font-medium">
-          <span>←</span>
+        <a
+          href={llibreId ? `/relats/${llibreId}` : '/relats'}
+          class="text-[var(--text-muted)] hover:text-[var(--accent)] truncate transition-colors flex items-center gap-1 font-medium min-w-0"
+          title={`Tornar a l'índex de ${llibreTitol}`}
+        >
+          <span class="shrink-0">←</span>
           <span class="truncate">{llibreTitol}</span>
         </a>
       )}
+
       {itemLabel && (
-        <span class="px-2 py-0.5 rounded bg-[var(--border-color)]/60 text-[var(--text-muted)] font-mono text-[11px] shrink-0">
-          {itemLabel}
-        </span>
+        hasDropdown ? (
+          <button
+            id="chapter-dropdown-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="chapter-dropdown-menu"
+            aria-haspopup="true"
+            title="Canviar de capítol o episodi"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--border-color)] bg-[var(--card-bg)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] font-mono text-[11px] shrink-0 cursor-pointer transition-colors"
+          >
+            <span>{itemLabel}</span>
+            <svg
+              id="chapter-dropdown-chevron"
+              xmlns="http://www.w3.org/2000/svg"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="transition-transform duration-200 opacity-75"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        ) : (
+          <span class="px-2 py-0.5 rounded bg-[var(--border-color)]/60 text-[var(--text-muted)] font-mono text-[11px] shrink-0">
+            {itemLabel}
+          </span>
+        )
       )}
     </div>
+
+    {hasDropdown && (
+      <div
+        id="chapter-dropdown-menu"
+        role="region"
+        aria-label={`Índex de ${llibreTitol || 'capítols'}`}
+        class="hidden absolute left-4 right-4 sm:left-6 sm:right-auto sm:w-80 md:w-96 top-full mt-2 z-50 rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] shadow-xl overflow-hidden"
+      >
+        <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 border-b border-[var(--border-color)] bg-[var(--card-bg)]/80">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)] truncate">
+            {llibreTitol} · {chapters.length} peces
+          </span>
+          <a
+            href={`/relats/${llibreId}`}
+            class="font-mono text-[11px] text-[var(--accent)] hover:underline shrink-0 font-medium"
+          >
+            Índex →
+          </a>
+        </div>
+
+        <nav id="chapter-dropdown-list" class="max-h-[60vh] overflow-y-auto py-1.5 divide-y divide-[var(--border-color)]/30">
+          {chapters.map((ch, idx) => {
+            const prevSeccio = idx > 0 ? chapters[idx - 1].seccio : undefined;
+            const showSeccio = Boolean(ch.seccio && ch.seccio !== prevSeccio);
+            const isCurrent = ch.slug === currentSlug;
+
+            return (
+              <div>
+                {showSeccio && (
+                  <div class="px-3.5 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-widest text-[var(--text-muted)] bg-[var(--card-bg)]/40">
+                    {ch.seccio}
+                  </div>
+                )}
+                <a
+                  href={`/relats/${llibreId}/${ch.slug}`}
+                  data-chapter-slug={ch.slug}
+                  aria-current={isCurrent ? 'page' : undefined}
+                  class:list={[
+                    'flex items-center justify-between gap-2.5 px-3.5 py-2.5 transition-colors',
+                    isCurrent
+                      ? 'bg-[var(--accent)]/12 text-[var(--accent)] border-l-2 border-[var(--accent)] font-semibold'
+                      : 'text-[var(--text-primary)] hover:bg-[var(--card-bg)] hover:text-[var(--accent)]',
+                  ]}
+                >
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-mono text-[10px] uppercase tracking-wider opacity-75 shrink-0">
+                        {ch.label}
+                      </span>
+                      {ch.esborrany && (
+                        <span class="text-[10px]" title="Esborrany">📝</span>
+                      )}
+                    </div>
+                    <p class="text-xs leading-snug truncate mt-0.5">
+                      {ch.title}
+                    </p>
+                  </div>
+                  <span
+                    data-read-check
+                    class="hidden text-emerald-600 font-bold text-xs shrink-0"
+                    title="Llegit"
+                    aria-label="Llegit"
+                  >
+                    ✓
+                  </span>
+                </a>
+              </div>
+            );
+          })}
+        </nav>
+      </div>
+    )}
 
     <!-- Controls de Lectura Personalitzada -->
     <div class="flex items-center gap-2 shrink-0">
@@ -92,14 +214,18 @@ const { llibreTitol, llibreId, itemLabel } = Astro.props;
 </div>
 
 <script>
+  import { getBookProgress } from '../utils/readingProgress';
+
   // Control de mida de lletra
   const sizes = ['1rem', '1.125rem', '1.25rem', '1.375rem'];
   let currentSizeIdx = parseInt(localStorage.getItem('scriptum-font-size-idx') || '1', 10);
 
-  function applyFontSize(idx) {
+  function applyFontSize(idx: number) {
     currentSizeIdx = Math.max(0, Math.min(sizes.length - 1, idx));
     document.documentElement.style.setProperty('--reading-font-size', sizes[currentSizeIdx]);
-    localStorage.setItem('scriptum-font-size-idx', String(currentSizeIdx));
+    try {
+      localStorage.setItem('scriptum-font-size-idx', String(currentSizeIdx));
+    } catch {}
   }
 
   applyFontSize(currentSizeIdx);
@@ -119,25 +245,136 @@ const { llibreTitol, llibreId, itemLabel } = Astro.props;
   // Botons de tema del lector
   document.querySelectorAll('.theme-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const t = btn.getAttribute('data-set-theme');
+      const t = btn.getAttribute('data-set-theme') || 'paper';
       if (t === 'paper') {
         document.body.removeAttribute('data-theme');
       } else {
         document.body.setAttribute('data-theme', t);
       }
-      localStorage.setItem('scriptum-theme', t);
+      try {
+        localStorage.setItem('scriptum-theme', t);
+      } catch {}
     });
   });
 
-  // Barra de progrés de lectura al fer scroll
-  window.addEventListener('scroll', () => {
-    const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-    const bar = document.getElementById('reading-progress-bar');
-    if (bar) {
-      bar.style.width = scrolled + '%';
+  // Desplegable de capítols / episodis
+  const controlsBar = document.getElementById('reader-controls-bar');
+  const triggerBtn = document.getElementById('chapter-dropdown-trigger');
+  const dropdownMenu = document.getElementById('chapter-dropdown-menu');
+  const dropdownChevron = document.getElementById('chapter-dropdown-chevron');
+  const bookId = controlsBar?.getAttribute('data-book-id') || '';
+
+  function syncReadMarkers() {
+    if (!bookId || !dropdownMenu) return;
+    const progress = getBookProgress(bookId);
+    const readSet = new Set(progress?.readSlugs || []);
+    dropdownMenu.querySelectorAll<HTMLElement>('[data-chapter-slug]').forEach((item) => {
+      const slug = item.dataset.chapterSlug || '';
+      const check = item.querySelector<HTMLElement>('[data-read-check]');
+      if (check) {
+        check.classList.toggle('hidden', !readSet.has(slug));
+      }
+    });
+  }
+
+  function setDropdownOpen(open: boolean) {
+    if (!triggerBtn || !dropdownMenu) return;
+    dropdownMenu.classList.toggle('hidden', !open);
+    triggerBtn.setAttribute('aria-expanded', String(open));
+    dropdownChevron?.classList.toggle('rotate-180', open);
+
+    if (open) {
+      syncReadMarkers();
+      const currentLink = dropdownMenu.querySelector<HTMLElement>('[aria-current="page"]');
+      currentLink?.scrollIntoView({ block: 'nearest' });
     }
-  });
+  }
+
+  if (triggerBtn && dropdownMenu) {
+    syncReadMarkers();
+
+    triggerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = !dropdownMenu.classList.contains('hidden');
+      setDropdownOpen(!isOpen);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (dropdownMenu.classList.contains('hidden')) return;
+      const target = e.target as Node | null;
+      if (target && !dropdownMenu.contains(target) && !triggerBtn.contains(target)) {
+        setDropdownOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !dropdownMenu.classList.contains('hidden')) {
+        setDropdownOpen(false);
+        triggerBtn.focus();
+      }
+    });
+  }
+
+  // Sincronitza la posició sticky sota la capçalera i amaga/mostra la barra segons l'scroll
+  const siteHeader = document.querySelector('header');
+  function syncBarTop() {
+    if (!controlsBar || !siteHeader) return;
+    controlsBar.style.top = `${Math.round(siteHeader.getBoundingClientRect().height)}px`;
+  }
+
+  syncBarTop();
+  window.addEventListener('resize', syncBarTop, { passive: true });
+
+  let lastScrollY = window.scrollY;
+  let barHidden = false;
+
+  function setBarHidden(hidden: boolean) {
+    if (!controlsBar || barHidden === hidden) return;
+    barHidden = hidden;
+    controlsBar.classList.toggle('-translate-y-full', hidden);
+    controlsBar.classList.toggle('opacity-0', hidden);
+    controlsBar.classList.toggle('pointer-events-none', hidden);
+  }
+
+  // Barra de progrés de lectura i visibilitat intel·ligent en fer scroll
+  window.addEventListener(
+    'scroll',
+    () => {
+      const currentScrollY = Math.max(0, window.scrollY || document.documentElement.scrollTop);
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? Math.min(100, (currentScrollY / height) * 100) : 0;
+      const bar = document.getElementById('reading-progress-bar');
+      if (bar) {
+        bar.style.width = scrolled + '%';
+      }
+
+      // No amaguem la barra si el desplegable de capítols és obert
+      const dropdownOpen = Boolean(dropdownMenu && !dropdownMenu.classList.contains('hidden'));
+      if (dropdownOpen || currentScrollY <= 80) {
+        setBarHidden(false);
+        lastScrollY = currentScrollY;
+        return;
+      }
+
+      // Evitem tremolors en el rebot final del mòbil (iOS/Android)
+      const nearBottom = currentScrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
+      if (nearBottom) {
+        lastScrollY = currentScrollY;
+        return;
+      }
+
+      const delta = currentScrollY - lastScrollY;
+      if (Math.abs(delta) < 8) return;
+
+      if (delta > 0 && currentScrollY > 120) {
+        setBarHidden(true);
+      } else if (delta < 0) {
+        setBarHidden(false);
+      }
+
+      lastScrollY = currentScrollY;
+    },
+    { passive: true }
+  );
 </script>
 
