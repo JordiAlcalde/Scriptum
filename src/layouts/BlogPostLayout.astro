@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import ShareButton from '../components/ShareButton.astro';
+import AudioPlayer, { type AudioProp } from '../components/AudioPlayer.astro';
 import { slugifyTag } from '../utils/tags';
 import { getLangBadge } from '../utils/lang';
 
@@ -24,6 +25,7 @@ interface Props {
   tags?: string[];
   headings?: HeadingItem[];
   readingTime?: string;
+  audio?: AudioProp;
   idioma?: string;
   esborrany?: boolean;
   prevPost?: NavPost | null;
@@ -39,6 +41,7 @@ const {
   tags = [],
   headings = [],
   readingTime = '4 min',
+  audio,
   idioma,
   esborrany = false,
   prevPost = null,
@@ -108,6 +111,10 @@ const formattedDate = new Intl.DateTimeFormat('ca-ES', {
         </div>
       )}
     </header>
+
+    {audio && (
+      <AudioPlayer audio={audio} title={title} subtitle="Blog · Scriptum" />
+    )}
 
     {sectionHeadings.length >= 2 && (
       <nav

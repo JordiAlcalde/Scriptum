@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import ReaderControls from '../components/ReaderControls.astro';
 import ShareButton from '../components/ShareButton.astro';
+import AudioPlayer, { type AudioProp } from '../components/AudioPlayer.astro';
 import { isBlankPageType, type BookStatus, type RelatTipus } from '../utils/books';
 import { getLangBadge } from '../utils/lang';
 
@@ -30,6 +31,7 @@ interface Props {
   seccio?: string;
   sinopsi?: string;
   tempsLectura?: string;
+  audio?: AudioProp;
   bookStatus?: BookStatus;
   idioma?: string;
   esborrany?: boolean;
@@ -49,6 +51,7 @@ const {
   seccio,
   sinopsi,
   tempsLectura,
+  audio,
   bookStatus = 'en-curs',
   idioma,
   esborrany = false,
@@ -139,6 +142,10 @@ const langBadge = getLangBadge(idioma);
             </p>
           )}
         </header>
+
+        {audio && (
+          <AudioPlayer audio={audio} title={`${title} (${itemLabel})`} subtitle={llibre} />
+        )}
 
         <!-- Cos del text (Renderitzat de Markdown amb estil literari) -->
         <div data-original-lang={langBadge?.lang} class={`prose-literaria ${useDropCap ? 'drop-cap' : ''} ${isPoem ? 'prose-poema' : ''}`}>

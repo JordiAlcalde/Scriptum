@@ -4,6 +4,11 @@ description: "Quaranta anys de fascinació autodidacta veient néixer idees a la
 pubDate: 2024-05-02
 author: Jordi Alcalde
 image: "/imatges/sinclair_zx81.png"
+audio:
+  - veu: "Grau"
+    src: "/audio/blog/una-gran-descoberta-grau.wav"
+  - veu: "Èlia"
+    src: "/audio/blog/una-gran-descoberta-elia.wav"
 tags:
   - anècdotes
   - sentiments

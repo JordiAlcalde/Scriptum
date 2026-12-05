@@ -1,0 +1,278 @@
+---
+export type AudioProp = string | { veu: string; src: string }[];
+
+interface Props {
+  audio: AudioProp;
+  title: string;
+  subtitle?: string;
+}
+
+const { audio, title, subtitle = 'Scriptum' } = Astro.props;
+
+const tracks =
+  typeof audio === 'string'
+    ? [{ veu: 'Narració', src: audio }]
+    : audio;
+
+const initialTrack = tracks[0];
+---
+
+{initialTrack && (
+  <section
+    class="scriptum-audio-player my-8 rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 sm:p-5 shadow-2xs space-y-3"
+    data-title={title}
+    data-subtitle={subtitle}
+    aria-label={`Reproductor d'àudio: ${title}`}
+  >
+    <audio class="sr-only" preload="metadata" src={initialTrack.src}></audio>
+
+    <div class="flex items-center justify-between gap-3 flex-wrap">
+      <div class="flex items-center gap-2 text-xs font-mono text-[var(--accent)] font-semibold uppercase tracking-wider">
+        <span aria-hidden="true">🎧</span>
+        <span>Escoltar aquest text</span>
+      </div>
+
+      {tracks.length > 1 && (
+        <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Triar veu">
+          {tracks.map((track, idx) => (
+            <button
+              type="button"
+              data-voice-src={track.src}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'audio-voice-btn text-[11px] font-mono px-2.5 py-0.5 rounded-full border transition-colors cursor-pointer',
+                idx === 0
+                  ? 'bg-[var(--accent)] text-white border-[var(--accent)] font-semibold'
+                  : 'bg-[var(--bg-main)] text-[var(--text-muted)] border-[var(--border-color)] hover:border-[var(--accent)] hover:text-[var(--accent)]',
+              ]}
+            >
+              {track.veu}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <div class="flex items-center gap-3 sm:gap-4">
+      <button
+        type="button"
+        class="audio-play-btn w-10 h-10 rounded-full bg-[var(--accent)] text-white flex items-center justify-center shrink-0 hover:opacity-90 transition-opacity cursor-pointer shadow-xs"
+        aria-label="Reproduir àudio"
+        title="Reproduir / Pausar"
+      >
+        <svg class="audio-icon-play w-4 h-4 translate-x-[1px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5.14v14l11-7-11-7z" />
+        </svg>
+        <svg class="audio-icon-pause hidden w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="5" width="4" height="14" rx="1" />
+          <rect x="14" y="5" width="4" height="14" rx="1" />
+        </svg>
+      </button>
+
+      <div class="flex-1 min-w-0 space-y-1.5">
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value="0"
+          step="0.1"
+          aria-label="Progrés de l'àudio"
+          class="audio-seek w-full h-1.5 accent-[var(--accent)] cursor-pointer rounded-lg"
+        />
+        <div class="flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
+          <span class="audio-current">0:00</span>
+          <span class="audio-duration">--:--</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1 shrink-0">
+        <button
+          type="button"
+          class="audio-back-btn px-2 py-1 rounded-lg border border-[var(--border-color)] bg-[var(--bg-main)] text-[11px] font-mono text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+          title="Retrocedir 15 segons"
+          aria-label="Retrocedir 15 segons"
+        >
+          -15s
+        </button>
+        <button
+          type="button"
+          class="audio-fwd-btn px-2 py-1 rounded-lg border border-[var(--border-color)] bg-[var(--bg-main)] text-[11px] font-mono text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+          title="Avançar 15 segons"
+          aria-label="Avançar 15 segons"
+        >
+          +15s
+        </button>
+        <button
+          type="button"
+          class="audio-rate-btn px-2 py-1 rounded-lg border border-[var(--border-color)] bg-[var(--bg-main)] text-[11px] font-mono font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer min-w-[3.1rem]"
+          title="Canviar velocitat de reproducció"
+          aria-label="Velocitat de reproducció"
+        >
+          1×
+        </button>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-2 pt-1 border-t border-[var(--border-color)]/60 text-[11px] font-sans text-[var(--text-muted)]">
+      <span>
+        Veu generada amb{' '}
+        <a
+          href="https://projecteaina.cat/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--accent)] hover:underline font-medium"
+        >
+          Projecte AINA / Matxa (BSC)
+        </a>
+      </span>
+    </div>
+  </section>
+)}
+
+<script>
+  const RATE_KEY = 'scriptum-audio-rate';
+  const RATES = [1, 1.15, 1.25, 0.85];
+
+  function formatTime(seconds: number): string {
+    if (!Number.isFinite(seconds) || seconds < 0) return '--:--';
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  }
+
+  document.querySelectorAll<HTMLElement>('.scriptum-audio-player').forEach((player) => {
+    const audioEl = player.querySelector<HTMLAudioElement>('audio');
+    const playBtn = player.querySelector<HTMLButtonElement>('.audio-play-btn');
+    const iconPlay = player.querySelector<SVGElement>('.audio-icon-play');
+    const iconPause = player.querySelector<SVGElement>('.audio-icon-pause');
+    const seekEl = player.querySelector<HTMLInputElement>('.audio-seek');
+    const currentEl = player.querySelector<HTMLElement>('.audio-current');
+    const durationEl = player.querySelector<HTMLElement>('.audio-duration');
+    const backBtn = player.querySelector<HTMLButtonElement>('.audio-back-btn');
+    const fwdBtn = player.querySelector<HTMLButtonElement>('.audio-fwd-btn');
+    const rateBtn = player.querySelector<HTMLButtonElement>('.audio-rate-btn');
+    const voiceBtns = player.querySelectorAll<HTMLButtonElement>('.audio-voice-btn');
+
+    if (!audioEl || !playBtn || !seekEl) return;
+
+    const title = player.dataset.title || 'Scriptum';
+    const subtitle = player.dataset.subtitle || 'Scriptum';
+
+    let rateIdx = 0;
+    try {
+      const savedRate = Number(localStorage.getItem(RATE_KEY));
+      const foundIdx = RATES.indexOf(savedRate);
+      if (foundIdx >= 0) rateIdx = foundIdx;
+    } catch {}
+
+    function applyRate() {
+      const rate = RATES[rateIdx];
+      audioEl!.playbackRate = rate;
+      if (rateBtn) rateBtn.textContent = `${rate}×`;
+      try {
+        localStorage.setItem(RATE_KEY, String(rate));
+      } catch {}
+    }
+    applyRate();
+
+    function syncPlayState() {
+      const playing = !audioEl!.paused;
+      iconPlay?.classList.toggle('hidden', playing);
+      iconPause?.classList.toggle('hidden', !playing);
+      playBtn!.setAttribute('aria-label', playing ? 'Pausar àudio' : 'Reproduir àudio');
+    }
+
+    function setupMediaSession() {
+      if (!('mediaSession' in navigator)) return;
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title,
+        artist: 'Jordi Alcalde',
+        album: subtitle,
+      });
+      navigator.mediaSession.setActionHandler('play', () => audioEl!.play());
+      navigator.mediaSession.setActionHandler('pause', () => audioEl!.pause());
+      navigator.mediaSession.setActionHandler('seekbackward', () => {
+        audioEl!.currentTime = Math.max(0, audioEl!.currentTime - 15);
+      });
+      navigator.mediaSession.setActionHandler('seekforward', () => {
+        audioEl!.currentTime = Math.min(audioEl!.duration || 0, audioEl!.currentTime + 15);
+      });
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (audioEl.paused) {
+        setupMediaSession();
+        audioEl.play().catch(() => {});
+      } else {
+        audioEl.pause();
+      }
+    });
+
+    audioEl.addEventListener('play', syncPlayState);
+    audioEl.addEventListener('pause', syncPlayState);
+    audioEl.addEventListener('ended', syncPlayState);
+
+    audioEl.addEventListener('loadedmetadata', () => {
+      if (durationEl) durationEl.textContent = formatTime(audioEl.duration);
+    });
+
+    audioEl.addEventListener('timeupdate', () => {
+      if (currentEl) currentEl.textContent = formatTime(audioEl.currentTime);
+      if (audioEl.duration > 0) {
+        seekEl.value = String((audioEl.currentTime / audioEl.duration) * 100);
+      }
+    });
+
+    seekEl.addEventListener('input', () => {
+      if (audioEl.duration > 0) {
+        audioEl.currentTime = (Number(seekEl.value) / 100) * audioEl.duration;
+      }
+    });
+
+    backBtn?.addEventListener('click', () => {
+      audioEl.currentTime = Math.max(0, audioEl.currentTime - 15);
+    });
+
+    fwdBtn?.addEventListener('click', () => {
+      audioEl.currentTime = Math.min(audioEl.duration || 0, audioEl.currentTime + 15);
+    });
+
+    rateBtn?.addEventListener('click', () => {
+      rateIdx = (rateIdx + 1) % RATES.length;
+      applyRate();
+    });
+
+    voiceBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const newSrc = btn.dataset.voiceSrc;
+        if (!newSrc || audioEl.getAttribute('src') === newSrc) return;
+        const wasPlaying = !audioEl.paused;
+        const prevTime = audioEl.currentTime;
+
+        audioEl.setAttribute('src', newSrc);
+        audioEl.load();
+        audioEl.addEventListener(
+          'loadedmetadata',
+          () => {
+            audioEl.currentTime = Math.min(prevTime, audioEl.duration || prevTime);
+            applyRate();
+            if (wasPlaying) audioEl.play().catch(() => {});
+          },
+          { once: true }
+        );
+
+        voiceBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('bg-[var(--accent)]', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('border-[var(--accent)]', active);
+          b.classList.toggle('font-semibold', active);
+          b.classList.toggle('bg-[var(--bg-main)]', !active);
+          b.classList.toggle('text-[var(--text-muted)]', !active);
+          b.classList.toggle('border-[var(--border-color)]', !active);
+        });
+      });
+    });
+  });
+</script>

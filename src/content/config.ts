@@ -1,5 +1,17 @@
 import { defineCollection, z } from 'astro:content';
 
+const audioSchema = z
+  .union([
+    z.string(),
+    z.array(
+      z.object({
+        veu: z.string(),
+        src: z.string(),
+      })
+    ),
+  ])
+  .optional();
+
 const blogCollection = defineCollection({
   type: 'content',
   schema: z.object({
@@ -9,6 +21,7 @@ const blogCollection = defineCollection({
     author: z.string().default('Scriptum'),
     tags: z.array(z.string()).default([]),
     image: z.string().optional(),
+    audio: audioSchema,
     idioma: z
       .string()
       .transform((v) => v.trim().toLowerCase())
@@ -36,6 +49,7 @@ const relatsCollection = defineCollection({
     publicacio: z.enum(['completa', 'entregues']).optional(),
     portada: z.string().optional(),
     'imatge-capitol': z.string().optional(),
+    audio: audioSchema,
     descripcioLlibre: z.string().optional(),
     data: z.date(),
     sinopsi: z.string().optional(),
