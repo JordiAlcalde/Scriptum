@@ -73,6 +73,7 @@ const recentPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pu
           titol={book.titol}
           sinopsi={book.sinopsi}
           totalCapitols={book.readingCount}
+          audioCount={book.audioCount}
           countLabel={book.countLabel}
           firstSlug={book.firstSlug}
           estat={book.estat}
@@ -116,6 +117,7 @@ const recentPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pu
           tags={post.data.tags}
           image={post.data.image}
           readingTime={estimateReadingTime(post.body)}
+          hasAudio={Boolean(post.data.audio)}
           idioma={post.data.idioma}
           esborrany={post.data.esborrany}
         />

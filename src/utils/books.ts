@@ -13,6 +13,7 @@ export interface BookGroup {
   items: RelatEntry[];
   firstSlug: string;
   readingCount: number;
+  audioCount: number;
   countLabel: string;
   estat: BookStatus;
   isSerialized: boolean;
@@ -204,6 +205,7 @@ export function groupBooks(allRelats: RelatEntry[]): BookGroup[] {
 
     const readingItems = items.filter((i) => !isBlankPageType(i.data.tipus));
     const readingCount = readingItems.length || items.length;
+    const audioCount = readingItems.filter((i) => Boolean(i.data.audio)).length;
     const isPoetryBook = readingItems.length > 0 && readingItems.every((i) => i.data.tipus === 'poema');
     const hasSections = items.some((i) => Boolean(i.data.seccio?.trim()));
     const unit = isPoetryBook
@@ -232,6 +234,7 @@ export function groupBooks(allRelats: RelatEntry[]): BookGroup[] {
       items,
       firstSlug,
       readingCount,
+      audioCount,
       countLabel: `${readingCount} ${unit}`,
       estat,
       isSerialized,

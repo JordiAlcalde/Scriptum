@@ -10,11 +10,12 @@ interface Props {
   tags?: string[];
   image?: string;
   readingTime?: string;
+  hasAudio?: boolean;
   idioma?: string;
   esborrany?: boolean;
 }
 
-const { slug, title, description, pubDate, tags = [], image, readingTime = '4 min', idioma, esborrany = false } = Astro.props;
+const { slug, title, description, pubDate, tags = [], image, readingTime = '4 min', hasAudio = false, idioma, esborrany = false } = Astro.props;
 const langBadge = getLangBadge(idioma);
 
 const formattedDate = new Intl.DateTimeFormat('ca-ES', {
@@ -45,7 +46,22 @@ const formattedDate = new Intl.DateTimeFormat('ca-ES', {
 
     <div class="flex items-center justify-between gap-2 text-xs font-mono text-[var(--text-muted)]">
       <time datetime={pubDate.toISOString()} class="whitespace-nowrap">{formattedDate}</time>
-      <span class="whitespace-nowrap">{readingTime} de lectura</span>
+      <div class="flex items-center gap-2 shrink-0">
+        <span
+          title="Temps aproximat de lectura"
+          class="whitespace-nowrap inline-flex items-center gap-1"
+        >
+          <span aria-hidden="true">📖</span>
+          <span>{readingTime}</span>
+        </span>
+        <span
+          title={hasAudio ? 'Àudio disponible' : 'Àudio no disponible'}
+          aria-label={hasAudio ? 'Àudio disponible' : 'Àudio no disponible'}
+          class={hasAudio ? 'text-sm leading-none' : 'text-sm leading-none opacity-45'}
+        >
+          {hasAudio ? '🎧' : '🔇'}
+        </span>
+      </div>
     </div>
 
     {esborrany && (

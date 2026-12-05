@@ -28,6 +28,7 @@ export async function getStaticPaths() {
       title: entry.data.title,
       seccio: entry.data.seccio,
       esborrany: entry.data.esborrany,
+      hasAudio: Boolean(entry.data.audio),
     }));
 
     items.forEach((item, idx) => {

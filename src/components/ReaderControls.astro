@@ -5,6 +5,7 @@ interface ChapterNavItem {
   title: string;
   seccio?: string;
   esborrany?: boolean;
+  hasAudio?: boolean;
 }
 
 interface Props {
@@ -126,6 +127,9 @@ const hasDropdown = Boolean(llibreId && chapters.length > 1);
                       </span>
                       {ch.esborrany && (
                         <span class="text-[10px]" title="Esborrany">📝</span>
+                      )}
+                      {ch.hasAudio && (
+                        <span class="text-[10px]" title="Àudio disponible">🎧</span>
                       )}
                     </div>
                     <p class="text-xs leading-snug truncate mt-0.5">

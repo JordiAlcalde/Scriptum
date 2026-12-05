@@ -6,6 +6,7 @@ interface Props {
   titol: string;
   sinopsi: string;
   totalCapitols: number;
+  audioCount?: number;
   countLabel?: string;
   firstSlug?: string;
   estat?: 'en-curs' | 'acabat';
@@ -21,6 +22,7 @@ const {
   titol,
   sinopsi,
   totalCapitols,
+  audioCount = 0,
   countLabel = `${totalCapitols} capítols`,
   firstSlug = 'capitol-01',
   estat = 'en-curs',
@@ -75,6 +77,33 @@ const langBadge = getLangBadge(idioma);
         </span>
         <span class="text-[var(--text-muted)]">·</span>
         <span class="text-[var(--text-muted)] font-normal">{countLabel}</span>
+        <span class="text-[var(--text-muted)]">·</span>
+        {audioCount === 0 ? (
+          <span
+            title="Àudio no disponible"
+            aria-label="Àudio no disponible"
+            class="text-sm leading-none opacity-45 font-normal normal-case tracking-normal"
+          >
+            🔇
+          </span>
+        ) : audioCount >= totalCapitols && totalCapitols > 0 ? (
+          <span
+            title="Àudio disponible a tota l'obra"
+            aria-label="Àudio disponible a tota l'obra"
+            class="text-sm leading-none font-normal normal-case tracking-normal"
+          >
+            🎧
+          </span>
+        ) : (
+          <span
+            title={`Àudio disponible en ${audioCount} de ${totalCapitols}`}
+            aria-label={`Àudio disponible en ${audioCount} de ${totalCapitols}`}
+            class="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--accent)] normal-case tracking-normal"
+          >
+            <span aria-hidden="true">🎧</span>
+            <span>{audioCount}/{totalCapitols}</span>
+          </span>
+        )}
         <span
           data-book-progress-badge
           class="hidden text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-600/20 font-medium normal-case tracking-normal"

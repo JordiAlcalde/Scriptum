@@ -53,6 +53,9 @@ function extractTitleAndParagraphs(markdownRaw) {
   body = body.replace(/(\*\*|__|\*|_)/g, '');
   // Eliminem cites (>)
   body = body.replace(/^>\s*/gm, '');
+  // Eliminem emojis i parèntesis buits que quedin (p. ex. "(🎧)")
+  body = body.replace(/\p{Extended_Pictographic}/gu, '');
+  body = body.replace(/\(\s*\)/g, '');
 
   const paragraphs = body
     .split(/\r?\n\s*\r?\n/)

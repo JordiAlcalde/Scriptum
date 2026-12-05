@@ -26,6 +26,8 @@ export async function getStaticPaths() {
       sinopsi: book.sinopsi,
       chapters: book.items,
       firstSlug: book.firstSlug,
+      readingCount: book.readingCount,
+      audioCount: book.audioCount,
       countLabel: book.countLabel,
       estat: book.estat,
       isSerialized: book.isSerialized,
@@ -36,7 +38,7 @@ export async function getStaticPaths() {
   }));
 }
 
-const { llibreId, llibreTitol, sinopsi, chapters, firstSlug, countLabel, estat, isSerialized, dateSummary, idioma, portada } = Astro.props;
+const { llibreId, llibreTitol, sinopsi, chapters, firstSlug, readingCount, audioCount, countLabel, estat, isSerialized, dateSummary, idioma, portada } = Astro.props;
 const sectionBlocks = groupItemsBySection(chapters);
 const hasSections = sectionBlocks.some((b) => b.seccio !== null);
 const bookLangBadge = getLangBadge(idioma);
@@ -81,6 +83,33 @@ const bookLangBadge = getLangBadge(idioma);
           <span class={estat === 'acabat' ? 'text-emerald-700' : 'text-[var(--text-muted)]'}>
             {estat === 'acabat' ? '✓ Obra completa' : '📖 Obra en curs'}
           </span>
+          <span class="text-[var(--text-muted)]">·</span>
+          {audioCount === 0 ? (
+            <span
+              title="Àudio no disponible"
+              aria-label="Àudio no disponible"
+              class="text-sm leading-none opacity-45 font-normal normal-case tracking-normal"
+            >
+              🔇
+            </span>
+          ) : audioCount >= readingCount && readingCount > 0 ? (
+            <span
+              title="Àudio disponible a tota l'obra"
+              aria-label="Àudio disponible a tota l'obra"
+              class="text-sm leading-none font-normal normal-case tracking-normal"
+            >
+              🎧
+            </span>
+          ) : (
+            <span
+              title={`Àudio disponible en ${audioCount} de ${readingCount}`}
+              aria-label={`Àudio disponible en ${audioCount} de ${readingCount}`}
+              class="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--accent)] normal-case tracking-normal"
+            >
+              <span aria-hidden="true">🎧</span>
+              <span>{audioCount}/{readingCount}</span>
+            </span>
+          )}
         </div>
         <div data-original-lang={bookLangBadge?.lang} class="space-y-4">
           <div class="flex items-start justify-between gap-3">
@@ -157,6 +186,7 @@ const bookLangBadge = getLangBadge(idioma);
                 const label = getItemLabel(item);
                 const isBlank = isBlankPageType(item.data.tipus);
                 const readingTime = getItemReadingTime(item);
+                const hasAudio = Boolean(item.data.audio);
                 const chapterThumb = item.data['imatge-capitol']?.trim();
 
                 return isBlank ? (
@@ -219,9 +249,23 @@ const bookLangBadge = getLangBadge(idioma);
                           {readingTime && (
                             <>
                               <span>·</span>
-                              <span class="text-[var(--text-muted)]">{readingTime}</span>
+                              <span
+                                title="Temps aproximat de lectura"
+                                class="text-[var(--text-muted)] inline-flex items-center gap-1"
+                              >
+                                <span aria-hidden="true">📖</span>
+                                <span>{readingTime}</span>
+                              </span>
                             </>
                           )}
+                          <span>·</span>
+                          <span
+                            title={hasAudio ? 'Àudio disponible' : 'Àudio no disponible'}
+                            aria-label={hasAudio ? 'Àudio disponible' : 'Àudio no disponible'}
+                            class={hasAudio ? 'text-xs leading-none' : 'text-xs leading-none opacity-45'}
+                          >
+                            {hasAudio ? '🎧' : '🔇'}
+                          </span>
                           {item.data.esborrany && (
                             <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 border border-amber-600/30 font-semibold">
                               📝 Esborrany
