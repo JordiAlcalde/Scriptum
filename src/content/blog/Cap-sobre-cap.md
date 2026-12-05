@@ -7,6 +7,7 @@ tags:
     - anécdotes
     - distraccions
 image: "/imatges/semblem_idiotes.jpg"
+audio: "/audio/blog/cap-sobre-cap.mp3"
 featured: false
 ---
 <div style="margin: 1.5rem 0 1.5rem 2.25rem; font-style: italic;">

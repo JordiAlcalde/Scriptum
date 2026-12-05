@@ -61,6 +61,39 @@
   hyphens: auto;
 }
 
+/* Llistes dins d'articles i capítols (Tailwind Preflight les amaga per defecte) */
+.prose-literaria ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.5em;
+}
+
+.prose-literaria ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1.5em;
+}
+
+.prose-literaria li {
+  margin-bottom: 0.4em;
+}
+
+.prose-literaria li::marker {
+  color: var(--accent);
+}
+
+.prose-literaria ul ul,
+.prose-literaria ol ol,
+.prose-literaria ul ol,
+.prose-literaria ol ul {
+  margin-top: 0.4em;
+  margin-bottom: 0.4em;
+}
+
+.prose-literaria ul ul {
+  list-style-type: circle;
+}
+
 /* Format de poesia: alineat a l'esquerra, sense guionets i respectant cada salt de vers */
 .prose-poema p {
   text-align: left;
@@ -313,6 +346,31 @@ body[data-theme="nocturn"] .prose-blank-page img.img-separador {
   .prose-literaria img.img-dreta {
     float: right;
     margin: 0.35rem 0 1rem 1.75rem;
+  }
+}
+
+/* Parella (o fila) d'imatges una al costat de l'altra */
+.prose-literaria .img-parella,
+.prose-blank-page .img-parella {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 2rem auto;
+}
+
+.prose-literaria .img-parella img,
+.prose-blank-page .img-parella img {
+  margin: 0;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 639px) {
+  .prose-literaria .img-parella img,
+  .prose-blank-page .img-parella img {
+    width: 100% !important;
   }
 }
 

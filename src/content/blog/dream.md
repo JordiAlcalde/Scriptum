@@ -4,6 +4,7 @@ description: El tribut a un gos especial que ens va deixar.
 pubDate: 2013-12-10
 author: Jordi Alcalde
 image: "/imatges/dream.jpg"
+audio: "/audio/blog/dream.mp3"
 tags:
   - animals
   - sentiments

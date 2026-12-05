@@ -4,6 +4,7 @@ description: Filosofant sobre la paciència
 pubDate: 2014-04-07
 author: Jordi Alcalde
 image: "/imatges/paciencia.jpg"
+audio: "/audio/blog/patientia-sepelieris.mp3"
 tags:
   - pensaments
   - sentiments

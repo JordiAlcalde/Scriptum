@@ -4,6 +4,7 @@ description: Cronología breu d'un dia de casament
 pubDate: 2012-10-22
 author: Jordi Alcalde
 image: "/imatges/casament_09.jpg"
+audio: "/audio/blog/dia-primer.mp3"
 tags:
   - família
   - sentiments

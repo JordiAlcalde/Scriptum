@@ -4,6 +4,7 @@ description: Trenta dies del desembre de 2012
 pubDate: 2013-01-01
 author: Jordi Alcalde
 image: "/imatges/horitzontal.jpg"
+audio: "/audio/blog/diari-de-desembre.mp3"
 tags:
   - família
   - gent

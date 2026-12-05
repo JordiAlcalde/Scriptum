@@ -3,6 +3,7 @@ title: "Benvinguts a Scriptum: El perquè d'aquest refugi"
 description: Una reflexió sobre la necessitat de recuperar espais de lectura assossegada en un món de presses digitals.
 pubDate: 2012-01-01
 author: Scriptum
+audio: "/audio/blog/primer-apunt.mp3"
 tags:
   - manifest
   - lectura

@@ -46,8 +46,13 @@ function extractTitleAndParagraphs(markdownRaw) {
   body = body.replace(/\[\^\d+\]/g, '');
   // Eliminem etiquetes HTML (imatges, etc.)
   body = body.replace(/<[^>]+>/g, '');
+  // Eliminem imatges Markdown (![alt](url))
+  body = body.replace(/!\[[^\]]*\]\([^)]+\)/g, '');
   // Eliminem enllaços Markdown conservant el text
   body = body.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  // Eliminem adreces URL crues (p. ex. ">> https://www.youtube.com/...") perquè no les llegeixi en veu alta
+  body = body.replace(/\s*>>\s*https?:\/\/\S+/g, '.');
+  body = body.replace(/https?:\/\/\S+/g, '');
   // Eliminem marcadors d'èmfasi i encapçalaments Markdown
   body = body.replace(/^#{1,6}\s+/gm, '');
   body = body.replace(/(\*\*|__|\*|_)/g, '');

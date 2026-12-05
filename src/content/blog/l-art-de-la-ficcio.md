@@ -3,6 +3,7 @@ title: "L'art de narrar per capítols: La tradició del fulletó"
 description: "Com el format per entregues va canviar la literatura del segle XIX i per què manté tota la seva màgia avui dia."
 pubDate: 2012-01-02
 author: "Scriptum"
+audio: "/audio/blog/l-art-de-la-ficcio.mp3"
 tags: ["literatura", "processos", "relats"]
 featured: false
 ---

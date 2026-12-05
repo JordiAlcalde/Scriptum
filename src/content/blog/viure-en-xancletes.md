@@ -4,6 +4,7 @@ description: Com ens hem de veure...
 pubDate: 2019-07-19
 author: Jordi Alcalde
 image: "/imatges/xancletes.jpg"
+audio: "/audio/blog/viure-en-xancletes.mp3"
 tags:
   - anècdotes
   - sentiments

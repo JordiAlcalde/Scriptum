@@ -4,6 +4,7 @@ description: Filosofia barata
 pubDate: 2022-04-11
 author: Jordi Alcalde
 image: "/imatges/teoremes.jpg"
+audio: "/audio/blog/teoremes.mp3"
 tags:
   - pensaments
   - sentiments

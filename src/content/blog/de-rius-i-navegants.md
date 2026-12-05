@@ -4,6 +4,7 @@ description: "Història del somni d'una tarda d'estiu."
 pubDate: 2016-08-01
 author: Jordi Alcalde
 image: "/imatges/rius_02.jpg"
+audio: "/audio/blog/de-rius-i-navegants.mp3"
 tags:
   - literatura
   - sentiments
