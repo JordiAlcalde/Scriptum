@@ -4,6 +4,7 @@ description: "El taller del pare i les eines gastades on va arrelar, fa mig segl
 pubDate: 2024-04-15
 author: Jordi Alcalde
 image: "/imatges/eines.jpg"
+audio: "/audio/blog/es-necessiten-eines.mp3"
 tags:
   - anècdotes
   - pensaments

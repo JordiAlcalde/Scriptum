@@ -5,6 +5,7 @@ llibreId: "ilustres-passatgers"
 capitol: 1
 ordre: 1
 data: 2024-08-01
+audio: "/audio/relats/ilustres-passatgers/aliou.mp3"
 sinopsi: "Un aiguat a l'estació de Manlleu esdevé l'inici d'una amistat discreta i quotidiana entre trajectes curts de cotxe, prejudicis vençuts i converses senzilles."
 ---
 

@@ -5,6 +5,7 @@ llibreId: "Pels-segles-dels-segles"
 capitol: 2
 data: 2016-08-02
 sinopsi: ""
+audio: "/audio/relats/pels-segles-dels-segles/capitol-02.mp3"
 ---
 
 Doncs vet aquí que el següent diumenge d'un mes que no recordo de l'any mil nou-cents seixanta-sis - posem-hi per cas - els dos cosins agafen el Metro i cap a Barcelona s'ha dit. Eren aquells temps en que uns marrecs de pocs anys podien anar en transport públic sense por que els hi passés res dolent i, a més, sense mòbil per anar retransmetent als pares les parades per les que passaven. Aquells vagons de Metro m'agradaven molt, jo els veia descomunals i m'encantava especialment si tocava un dels més antics, que tenia els seients fets d'uns barrots de fusta lluents i arrodonits de tants culs com s'hi havien assegut. 

@@ -4,6 +4,7 @@ description: "Records d'una nit de pluja, senyeres i cançons al Canet Rock del 
 pubDate: 2025-10-01
 author: Jordi Alcalde
 image: "/imatges/canet_rock_77.png"
+audio: "/audio/blog/canet-rock-77.mp3"
 tags:
   - anècdotes
   - gent

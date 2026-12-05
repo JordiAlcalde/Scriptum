@@ -4,6 +4,7 @@ description: "Quan els fills et sorprenen amb un regal inesperat i descobreixes 
 pubDate: 2023-07-13
 author: Jordi Alcalde
 image: "/imatges/coses dels fills.jpg"
+audio: "/audio/blog/coses-dels-fills.mp3"
 tags:
   - família
   - sentiments

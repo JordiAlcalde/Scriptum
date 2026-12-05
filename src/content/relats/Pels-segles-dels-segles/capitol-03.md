@@ -5,6 +5,7 @@ llibreId: "Pels-segles-dels-segles"
 capitol: 3
 data: 2016-08-03
 sinopsi: ""
+audio: "/audio/relats/pels-segles-dels-segles/capitol-03.mp3"
 ---
 
 Ja podeu advertir que el viatge de vuit o nou parades no era gaire entretingut anant amb el meu cosí, jo ja tenia temes suficients amb les meves pròpies cabòries. Anàvem a escoles diferents i de la família ho teníem tot dit. Ell era poc parlador en part perquè una tartamudesa incipient li impedia mantenir converses perllongades, es posava nerviós i vermell alhora quan s'encallava i en un nen això és fa difícil de portar. Jo li anava dient que si, com si entengués d'antuvi el que volia dir-me i clar, aviat havíem acabat de parlar. Val a dir que a força de voluntat i entrenament va superar-se a sí mateix i va acabar atenent al públic en una sucursal bancària quan encara s'anomenaven caixes d'estalvi. Això i moltes altres coses que no vénen al cas l'han fet una gran persona. Eren també aquells temps en que anar des dels barris perifèrics fins al centre de la ciutat se'n deia "anar a Barcelona". Jo vaig perdre aquest costum amb el temps, però els meus pares el van mantenir tota la seva vida com si visquessin al Vallès, a la Garrotxa o més lluny encara. Sí que hi havia una cosa que detestava: el camí de casa fins al Metro i del Metro fins on ens esperava el nostre tiet, i encara més quan el camí era el de tornada. Llavors no sabia quin nom posar-l'hi a aquell tràngol, era molt petit, però més tard vaig saber que se li diu penitència. Tot està còsmicament relacionat.

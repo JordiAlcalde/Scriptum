@@ -6,6 +6,7 @@ tipus: "proleg"
 ordre: 0
 data: 2024-07-13
 portada: "/imatges/ilustres_portada.png"
+audio: "/audio/relats/ilustres-passatgers/proleg.mp3"
 descripcioLlibre: "Vuit anys d'anar i venir en tren i autocar m'han regalat converses inesperades i amistats fora de ruta. Un recull de trobades quotidianes: el viatge del descobriment enmig del viatge cap a casa."
 ---
 

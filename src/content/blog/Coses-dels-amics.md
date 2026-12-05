@@ -4,6 +4,7 @@ description: "Quan els amics de veritat decideixen fer-te un regal des del cor i
 pubDate: 2024-03-30
 author: Jordi Alcalde
 image: "/imatges/coses dels amics.jpg"
+audio: "/audio/blog/coses-dels-amics.mp3"
 tags:
   - gent
   - sentiments

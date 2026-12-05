@@ -44,8 +44,11 @@ function extractTitleAndParagraphs(markdownRaw) {
   body = body.replace(/^\[\^\d+\]:.*$/gm, '');
   // Eliminem referències de notes al peu dins del text ([^1])
   body = body.replace(/\[\^\d+\]/g, '');
-  // Eliminem etiquetes HTML (imatges, etc.)
+  // Eliminem etiquetes HTML (imatges, etc.) i entitats d'espaiat (&emsp;, &nbsp;)
   body = body.replace(/<[^>]+>/g, '');
+  body = body.replace(/&(emsp|ensp|nbsp|thinsp);/gi, ' ');
+  // Eliminem barres invertides de salt de línia Markdown (\ al final de línia)
+  body = body.replace(/\\\s*$/gm, '');
   // Eliminem imatges Markdown (![alt](url))
   body = body.replace(/!\[[^\]]*\]\([^)]+\)/g, '');
   // Eliminem enllaços Markdown conservant el text
@@ -161,25 +164,33 @@ async function callGradioQueue(fnIndex, data, sessionHash) {
   throw new Error('La connexió SSE de Gradio s’ha tancat abans de completar');
 }
 
-async function synthesizeChunk(text, accentName, spkName, sessionHash, temperature = 0.2, lengthScale = 0.92) {
-  const outputData = await callGradioQueue(
-    0,
-    [text, accentName, spkName, temperature, lengthScale],
-    sessionHash
-  );
+async function synthesizeChunk(text, accentName, spkName, sessionHash, temperature = 0.2, lengthScale = 0.92, retries = 3) {
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      const outputData = await callGradioQueue(
+        0,
+        [text, accentName, spkName, temperature, lengthScale],
+        sessionHash
+      );
 
-  const fileInfo = Array.isArray(outputData) ? outputData[0] : outputData;
-  const audioUrl = fileInfo?.url || (fileInfo?.path ? `${SPACE_BASE}/gradio_api/file=${fileInfo.path}` : null);
-  if (!audioUrl) {
-    throw new Error(`No s'ha trobat URL d'àudio a la resposta: ${JSON.stringify(outputData)}`);
+      const fileInfo = Array.isArray(outputData) ? outputData[0] : outputData;
+      const audioUrl = fileInfo?.url || (fileInfo?.path ? `${SPACE_BASE}/gradio_api/file=${fileInfo.path}` : null);
+      if (!audioUrl) {
+        throw new Error(`No s'ha trobat URL d'àudio a la resposta: ${JSON.stringify(outputData)}`);
+      }
+
+      const audioRes = await fetch(audioUrl);
+      if (!audioRes.ok) {
+        throw new Error(`Error descarregant àudio: HTTP ${audioRes.status}`);
+      }
+
+      return Buffer.from(await audioRes.arrayBuffer());
+    } catch (err) {
+      if (attempt === retries) throw err;
+      console.log(`    Reintentant fragment (${attempt}/${retries})...`);
+      await new Promise((r) => setTimeout(r, 2000));
+    }
   }
-
-  const audioRes = await fetch(audioUrl);
-  if (!audioRes.ok) {
-    throw new Error(`Error descarregant àudio: HTTP ${audioRes.status}`);
-  }
-
-  return Buffer.from(await audioRes.arrayBuffer());
 }
 
 function parseWav(buf) {
