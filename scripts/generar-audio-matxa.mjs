@@ -14,13 +14,15 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { Mp3Encoder } from '@breezystack/lamejs';
 
 const SPACE_BASE = 'https://projecte-aina-matxa-alvocat-tts-ca.hf.space';
 
-const [, , inputMdPath, outputWavPath, speaker = 'grau', accent = 'central'] = process.argv;
+const [, , inputMdPath, outputPath, speaker = 'grau', accent = 'central', lengthScaleArg = '1.04'] = process.argv;
+const lengthScale = Math.min(1.1, Math.max(0.8, Number(lengthScaleArg) || 1.04));
 
-if (!inputMdPath || !outputWavPath) {
-  console.error('Ús: node scripts/generar-audio-matxa.mjs <fitxer.md> <sortida.wav> [veu] [accent]');
+if (!inputMdPath || !outputPath) {
+  console.error('Ús: node scripts/generar-audio-matxa.mjs <fitxer.md> <sortida.mp3|wav> [veu] [accent] [ritme 0.8-1.1]');
   process.exit(1);
 }
 
@@ -60,20 +62,40 @@ function extractTitleAndParagraphs(markdownRaw) {
   return { title, paragraphs };
 }
 
-function splitIntoChunks(text, maxLen = 380) {
+function splitLongSentence(sentence, maxLen) {
+  if (sentence.length <= maxLen) return [sentence];
+  // Tallem per comes o punt i coma si una frase sola és massa llarga per a Matxa
+  const clauses = sentence.split(/(?<=[,;:])\s+/);
+  const parts = [];
+  let current = '';
+
+  for (const c of clauses) {
+    if ((current + ' ' + c).trim().length <= maxLen) {
+      current = (current + ' ' + c).trim();
+    } else {
+      if (current) parts.push(current);
+      current = c;
+    }
+  }
+  if (current) parts.push(current);
+  return parts;
+}
+
+function splitIntoChunks(text, maxLen = 220) {
   if (text.length <= maxLen) return [text];
-  const sentences = text.match(/[^.!?…]+[.!?…]+(\s|$)|[^.!?…]+$/g) || [text];
+  // Només tallem en finals de frase seguits d'espai (mai en decimals com "2.8")
+  const rawSentences = text.split(/(?<=[.!?…])\s+/);
+  const units = rawSentences.flatMap((s) => splitLongSentence(s.trim(), maxLen)).filter(Boolean);
+
   const chunks = [];
   let current = '';
 
-  for (const s of sentences) {
-    const clean = s.trim();
-    if (!clean) continue;
-    if ((current + ' ' + clean).trim().length <= maxLen) {
-      current = (current + ' ' + clean).trim();
+  for (const u of units) {
+    if ((current + ' ' + u).trim().length <= maxLen) {
+      current = (current + ' ' + u).trim();
     } else {
       if (current) chunks.push(current);
-      current = clean;
+      current = u;
     }
   }
   if (current) chunks.push(current);
@@ -212,6 +234,57 @@ function buildWav(pcmChunks, format) {
   return Buffer.concat([header, ...pcmChunks]);
 }
 
+function pcmToInt16(fullPcm, format) {
+  const bytesPerSample = format.bitsPerSample / 8;
+  const sampleCount = Math.floor(fullPcm.length / bytesPerSample);
+  const samples = new Int16Array(sampleCount);
+
+  if (format.audioFormat === 3 && format.bitsPerSample === 32) {
+    // 32-bit IEEE float PCM
+    for (let i = 0; i < sampleCount; i++) {
+      const f = fullPcm.readFloatLE(i * 4);
+      samples[i] = Math.max(-32768, Math.min(32767, Math.round(f * 32767)));
+    }
+  } else if (format.bitsPerSample === 24) {
+    // 24-bit signed little-endian PCM (format habitual de Matxa / alVoCat)
+    for (let i = 0; i < sampleCount; i++) {
+      samples[i] = fullPcm.readInt16LE(i * 3 + 1);
+    }
+  } else if (format.bitsPerSample === 16) {
+    for (let i = 0; i < sampleCount; i++) {
+      samples[i] = fullPcm.readInt16LE(i * 2);
+    }
+  } else {
+    throw new Error(`Format PCM no suportat per a MP3: ${format.bitsPerSample}-bit (format ${format.audioFormat})`);
+  }
+
+  return samples;
+}
+
+function encodeMp3(pcmChunks, format, kbps = 64) {
+  const fullPcm = Buffer.concat(pcmChunks);
+  const samples = pcmToInt16(fullPcm, format);
+
+  const encoder = new Mp3Encoder(format.numChannels, format.sampleRate, kbps);
+  const mp3Data = [];
+  const blockSize = 1152;
+
+  for (let i = 0; i < samples.length; i += blockSize) {
+    const chunk = samples.subarray(i, i + blockSize);
+    const mp3buf = encoder.encodeBuffer(chunk);
+    if (mp3buf.length > 0) {
+      mp3Data.push(Buffer.from(mp3buf));
+    }
+  }
+
+  const endBuf = encoder.flush();
+  if (endBuf.length > 0) {
+    mp3Data.push(Buffer.from(endBuf));
+  }
+
+  return Buffer.concat(mp3Data);
+}
+
 function createSilenceBuffer(ms, format) {
   const bytesPerSample = format.bitsPerSample / 8;
   const numSamples = Math.round((format.sampleRate * ms) / 1000);
@@ -228,16 +301,16 @@ async function main() {
   }
 
   for (const p of paragraphs) {
-    const chunks = splitIntoChunks(p, 360);
+    const chunks = splitIntoChunks(p, 220);
     chunks.forEach((chunk, idx) => {
       segments.push({
         text: chunk,
-        pauseAfterMs: idx === chunks.length - 1 ? 500 : 220,
+        pauseAfterMs: idx === chunks.length - 1 ? 520 : 180,
       });
     });
   }
 
-  console.log(`Generant àudio amb Matxa (${accent} / ${speaker}) — ${segments.length} fragments...`);
+  console.log(`Generant àudio amb Matxa (${accent} / ${speaker}, ritme ${lengthScale}) — ${segments.length} fragments...`);
 
   const sessionHash = 'scriptum_' + Math.random().toString(36).slice(2, 12);
   // Inicialitzem l'accent a la sessió perquè Gradio habiliti els parlants corresponents
@@ -249,7 +322,7 @@ async function main() {
   for (let i = 0; i < segments.length; i++) {
     const seg = segments[i];
     console.log(`  [${i + 1}/${segments.length}] "${seg.text.slice(0, 65)}${seg.text.length > 65 ? '...' : ''}"`);
-    const wavBuf = await synthesizeChunk(seg.text, accent, speaker, sessionHash);
+    const wavBuf = await synthesizeChunk(seg.text, accent, speaker, sessionHash, 0.2, lengthScale);
     const parsed = parseWav(wavBuf);
 
     if (!wavFormat) {
@@ -267,15 +340,22 @@ async function main() {
     }
   }
 
-  const finalWav = buildWav(pcmParts, wavFormat);
-  fs.mkdirSync(path.dirname(outputWavPath), { recursive: true });
-  fs.writeFileSync(outputWavPath, finalWav);
-
-  const sizeMb = (finalWav.length / (1024 * 1024)).toFixed(2);
+  const totalPcmBytes = pcmParts.reduce((sum, b) => sum + b.length, 0);
   const durationSec = Math.round(
-    (finalWav.length - 44) / (wavFormat.sampleRate * wavFormat.numChannels * (wavFormat.bitsPerSample / 8))
+    totalPcmBytes / (wavFormat.sampleRate * wavFormat.numChannels * (wavFormat.bitsPerSample / 8))
   );
-  console.log(`✓ Fet! Guardat a ${outputWavPath} (${sizeMb} MB, ~${durationSec}s)`);
+
+  const isMp3 = outputPath.toLowerCase().endsWith('.mp3');
+  const finalBuf = isMp3 ? encodeMp3(pcmParts, wavFormat, 64) : buildWav(pcmParts, wavFormat);
+
+  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+  fs.writeFileSync(outputPath, finalBuf);
+
+  const sizeLabel =
+    finalBuf.length >= 1024 * 1024
+      ? `${(finalBuf.length / (1024 * 1024)).toFixed(2)} MB`
+      : `${Math.round(finalBuf.length / 1024)} KB`;
+  console.log(`✓ Fet! Guardat a ${outputPath} (${sizeLabel}, ~${durationSec}s)`);
 }
 
 main().catch((err) => {
