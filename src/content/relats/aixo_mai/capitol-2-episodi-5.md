@@ -7,6 +7,7 @@ etiqueta: "Episodi 5"
 ordre: 16
 data: 2016-08-01
 sinopsi: "Una festa a l'aire lliure sota la llum daurada del capvespre. Quan l'amor s'escampa entre generacions, la celebració només demana terra oberta i bona companyia." 
+audio: "/audio/relats/aixo-mai/capitol-2-episodi-5.mp3"
 ---
 <img src="/imatges/aixo_mai_capitol_02_episodi_05.png" alt="Alècia es casa" style="width: 100%;" />
 

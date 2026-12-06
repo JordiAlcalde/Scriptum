@@ -7,6 +7,7 @@ ordre: 10
 data: 2026-11-19
 estat: "acabat"
 sinopsi: ""
+audio: "/audio/relats/cinc-mesos-vius/tancar.mp3"
 ---
 Ningú no ens va dir com ho havíem de fer però l’atzar té capricis i va voler jugar amb nosaltres quan li estàvem mirant als ulls a la mort. Ara coneixem una estratègia que podem fer servir més endavant, perquè és segur que ens tocarà jugar de nou una partida amb la mort, sigui l’última o la següent de la llista. Tenim marcades les cartes per quan sigui el moment: sabem que perdrem, però podem encarar-la de front i llençar-li les cartes a cara, dient-li que no hi ha per tant, que el dolor de no tenir al que estimàvem no ens deixarà fàcilment, o mai, però que li hem perdut la por. Hem descobert que podem seguir vivint, ja portem cinc mesos vius, a sovint demanant-nos a nosaltres mateixos com és que hi ha estones que sembla que no hagi passat res, que per uns instants la nostra ment no està capficada en enyorar a qui no veurem més. Però seguim vius.
 

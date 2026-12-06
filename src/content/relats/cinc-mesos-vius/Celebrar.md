@@ -6,6 +6,7 @@ capitol: 9
 ordre: 9
 data: 2026-11-19
 sinopsi: ""
+audio: "/audio/relats/cinc-mesos-vius/celebrar.mp3"
 ---
 Tard o d’hora havien d’arribar els temuts aniversaris, les reunions familiars amb regals i pastís amb espelmes. I no van trigar gens, només uns escasos quaranta dies pel primer i dotze més pel segon. Va ser com tibar l’esparadrap de la ferida, ràpid i sense pensar-s’ho gens. Hi va haver consens sense fissures, al menys en aparença: no es podia deixar de celebrar res perquè ella s’hagués emprenyat de valent si no hi fèiem.
 

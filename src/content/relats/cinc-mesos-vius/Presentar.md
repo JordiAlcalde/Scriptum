@@ -6,6 +6,7 @@ capitol: 2
 ordre: 2
 data: 2026-11-19
 sinopsi: ""
+audio: "/audio/relats/cinc-mesos-vius/presentar.mp3"
 ---
 Voldria parlar sempre en primera persona fent que aquest relat reflectís l’experiència privada i personal però molt em temo que hauré de referir-me a sovint als fills i deixar entreveure els seus sentiments o, si més no, apropar-me al que he cregut que els ha passat pel cap i pel cor fins ara. Penso que avui ja m’he allunyat prou en el temps com per tenir una perspectiva raonable que no distorsioni el discurs amb emocions traumàticament recents, però no estic prou distant com per haver oblidat aquelles que han estat transcendentals.
 

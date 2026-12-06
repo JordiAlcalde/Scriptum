@@ -6,6 +6,7 @@ capitol: 7
 ordre: 7
 data: 2026-11-19
 sinopsi: ""
+audio: "/audio/relats/cinc-mesos-vius/acabar.mp3"
 ---
 Li faltava prendre una decisió, l'última que podria prendre. Malgrat els calmants i tota mena de tractaments a la que estava sent sotmesa, era notori que aquell cos havia iniciat la inevitable davallada amb que la malaltia el castigava ara ja sense miraments. Suportà les punyents embranzides de dolor tant com va poder, forçant els malmesos pulmons i la fatigada esquena a resistir una mica més, plenament conscient de l’esforç que estava fent per no deixar-nos massa d’hora. Sempre és massa d’hora quan no vols que algú marxi. 
 

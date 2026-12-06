@@ -7,6 +7,7 @@ etiqueta: "Episodi 5"
 ordre: 6
 data: 2016-08-01
 sinopsi: "Al caliu d'una taula de Blanford, les converses desenterren confidències, vells oficis i complicitats adormides que comencen a pesar més que la prudència." 
+audio: "/audio/relats/aixo-mai/capitol-1-episodi-5.mp3"
 ---
 <img src="/imatges/aixo_mai_capitol_01_episodi_05.png" alt="Un sopar per xerrar" style="width: 100%;" />
 

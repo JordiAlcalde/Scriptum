@@ -7,6 +7,7 @@ etiqueta: "Episodi 9"
 ordre: 20
 data: 2016-08-01
 sinopsi: "Un faristol de fusta, les millors estovalles de lli i les pàgines d'un llibre blanc. Amb el motor engegat al garatge, la carretera enfoca l'últim horitzó davant del mar." 
+audio: "/audio/relats/aixo-mai/capitol-2-episodi-9.mp3"
 ---
 <img src="/imatges/aixo_mai_capitol_02_episodi_09.png" alt="Un regal per descobrir" style="width: 100%;" />
 

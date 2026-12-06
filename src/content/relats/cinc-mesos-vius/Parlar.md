@@ -6,6 +6,7 @@ capitol: 6
 ordre: 6
 data: 2026-11-19
 sinopsi: ""
+audio: "/audio/relats/cinc-mesos-vius/parlar.mp3"
 ---
 En el decurs de la vida, especialment durant la infància i la joventut, aprenem un munt de conceptes, fórmules, teoremes, llenguatges, noms i històries. Ens ho fan aprendre i revelar en un examen si ens hem esforçat en entendre-ho mentre creiem que mai tornarem a trobar semblant garbuix de coneixements apilotats. És la ignorància del moment perquè afortunadament en trobarem un bon percentatge d’ells a mida que passin els anys.
 

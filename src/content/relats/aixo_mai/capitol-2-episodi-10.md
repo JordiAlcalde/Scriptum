@@ -8,6 +8,7 @@ ordre: 21
 data: 2016-08-01
 estat: "acabat"
 sinopsi: "Un trajecte curt fins a la vora del mar, el para-sol clavat a la sorra i un comiat sense recances. En descobrir l'última pàgina del regal, la calma de les onades acull el final d'un amor etern." 
+audio: "/audio/relats/aixo-mai/capitol-2-episodi-10.mp3"
 ---
 <img src="/imatges/aixo_mai_capitol_02_episodi_10.png" alt="Capvespre" style="width: 100%;" />
 

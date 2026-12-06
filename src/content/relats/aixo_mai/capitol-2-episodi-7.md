@@ -7,6 +7,7 @@ etiqueta: "Episodi 7"
 ordre: 18
 data: 2016-08-01
 sinopsi: "Una nova vida que arriba per guarir el dol i una trobada llunyana que demostra com el destí sap traçar camins que semblen escrits des de sempre." 
+audio: "/audio/relats/aixo-mai/capitol-2-episodi-7.mp3"
 ---
 <img src="/imatges/aixo_mai_capitol_02_episodi_07.png" alt="El cercle tancat" style="width: 100%;" />
 

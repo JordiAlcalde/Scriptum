@@ -6,6 +6,7 @@ capitol: 5
 ordre: 5
 data: 2026-11-19
 sinopsi: ""
+audio: "/audio/relats/cinc-mesos-vius/saber.mp3"
 ---
 Quedava per fer una última prova que hauria de servir per confirmar els primers diagnòstics i la qual, efectivament, va posar de manifest les previsions inicials, elaborades amb indicadors menys precisos. Ja teníem via lliure per pronunciar la paraula que costa tant de dir i que ningú vol escoltar. Posat a saber coses i sense gaire més que fer, vaig voler conèixer perquè se'n diu càncer o carcinoma o adenocarcinoma, que és aquest el terme exacte que constarà al informe mèdic definitiu.
 

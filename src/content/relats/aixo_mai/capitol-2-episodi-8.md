@@ -7,6 +7,7 @@ etiqueta: "Episodi 8"
 ordre: 19
 data: 2016-08-01
 sinopsi: "Hi ha matins ordinaris que canvien el rumb de tot. Trencar amb anys d'inseguretats només demana una decisió valenta davant d'un taulell de llibres." 
+audio: "/audio/relats/aixo-mai/capitol-2-episodi-8.mp3"
 ---
 <img src="/imatges/aixo_mai_capitol_02_episodi_08.png" alt="Dimecres de coratge" style="width: 100%;" />
 

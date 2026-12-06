@@ -5,8 +5,7 @@ llibreId: "quadern-de-taller"
 capitol: 5
 ordre: 15
 data: 2024-03-15
-esborrany: true
-imatge-capitol: "/imatges/taller_penjadors_01.png"
+imatge-capitol: "/imatges/taller_penjadors_05.png"
 ---
 
 Avui dia, encara, tinc com una mena de debilitat a fabricar prestatges i penjadors, crec que cada lloc en necessita un, adaptat al entorn i a les circumstàncies. Diria que va ser a partir de les dates que veieu aquí, que aquesta dèria es va engegar. No publicaré tots els que he fet i deixaré especialment de banda els fabricats amb la impressora 3D. 

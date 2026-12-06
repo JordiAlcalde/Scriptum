@@ -6,6 +6,7 @@ capitol: 4
 ordre: 4
 data: 2026-11-19
 sinopsi: ""
+audio: "/audio/relats/cinc-mesos-vius/buscar.mp3"
 ---
 Per molt que intentem ser cabals i objectius al enfrontar-nos al procés que determinarà l’abast d’una malaltia, no podem evitar creure que les proves serviran per conèixer, tractar i resoldre. Especialment resoldre. Aquesta és, al menys, la meva visió. Ser contrari a aquesta terna d’accions significa abandonar la lluita abans de començar, per molt que sigui un pensament subjectiu. La realitat, sigui o no cruel, va desbrossant el camí pel que irremeiablement hem de transitar. Així és que el resultat de cada nova prova, de cada nova anàlisi o fins i tot la simple lectura de la temperatura et va engrescant o enfonsant mentre mantens trontollant l’esperança.
 

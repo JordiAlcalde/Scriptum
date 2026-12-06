@@ -6,6 +6,7 @@ capitol: 3
 ordre: 3
 data: 2026-11-19
 sinopsi: ""
+audio: "/audio/relats/cinc-mesos-vius/marxar.mp3"
 ---
 Les tres setmanes anteriors a aquell 18 de juliol de 2025 no feien preveure que el persistent mal d’esquena i l’ofec gairebé permanent haguessin de desaparèixer, si més no, sense altre remei que les solucions casolanes que havíem anat aplicant fins llavors. Calmants, xarops i massatges feien el que podien en una lluita desigual contra un enemic encara desconegut. Tampoc resulta senzill convèncer a algú amb les seves conviccions i tossuderia afegida que calia prendre altres mesures que li aportessin resultats més beneficiosos. Com tantes vegades a la seva vida, no va ser fins el moment en que no hi havia més remei que va claudicar i acceptar que tal vegada fóra oportú que un especialista se n’ocupés d'esbrinar què li estava passant.
 

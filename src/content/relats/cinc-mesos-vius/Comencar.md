@@ -6,6 +6,7 @@ capitol: 1
 ordre: 1
 data: 2026-11-19
 sinopsi: ""
+audio: "/audio/relats/cinc-mesos-vius/comencar.mp3"
 ---
 D’aquí a dos dies la canalla tornarà de nou l’escola després de les vacances de Nadal. Han estat uns dies intensos perquè ells, els estudiants, van quedar temporalment alliberats de les avorrides tasques d’aprenentatge reglat i han anat fent la seva tant com els hem deixat els grans, que és bastant, val a dir. Per una sèrie de circumstàncies que no preveia, ara a casa hi ha un silenci relatiu, o excessiu si el comparo amb el que hi havia fa un parell d’hores, perquè m’he quedat sol amb els gossos i els gats que, per alguna incomprensible coincidència, tampoc fan soroll. Falta poc per les vuit del vespre i abans d’omplir els bols de pinso, m’adono que tot segueix en calma i, com qui ho fa d’amagat, m’atreveixo a tornar a començar aquest relat per quarta o cinquena vegada, no recordo bé, per escriure i descriure el que he anat acumulant al pensament durant els darrers cinc mesos i dinou dies. Trio el recent concert d’Any Nou de la Wiener Philarmoniker com a acompanyant i fan falta pocs compassos per posar-me en marxa. Premo les tecles intentant no fer gaire soroll, innocent de mi, com si els animals no sabessin perfectament on soc.  Voldria allargar aquest estat d’equilibri mental, emocional i físic fins escriure el punt final. Cosa que no passarà, evidentment.
 

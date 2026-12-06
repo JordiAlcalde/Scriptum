@@ -6,6 +6,7 @@ capitol: 8
 ordre: 8
 data: 2026-11-19
 sinopsi: ""
+audio: "/audio/relats/cinc-mesos-vius/seguir.mp3"
 ---
 Quedava formalitzar la darrera clàusula del contracte, que es va dur a terme l’endemà mateix. Seria l’excés de nervis o bé aquella calma sobrevinguda el que va fer que ens prenguéssim el colpidor acte de la cremació com un simple tràmit dels que havíem de passar. No faré cap comentari d’aquella estona perquè ningú pensi que som unes persones estranyes, atípiques, insensibles i desvergonyides, que evidentment no som. Encara ara em pregunto si el nostre comportament va ser a causa de la teràpia de xoc en la que ens vam veure imbuïts aquella tarda a peus del llit de l’hospital. Potser només volíem que el malson acabés d’una vegada i començar a endreçar les peces trencades al cor i al cap. 
 

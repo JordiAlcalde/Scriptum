@@ -7,6 +7,7 @@ etiqueta: "Episodi 6"
 ordre: 17
 data: 2016-08-01
 sinopsi: "El silenci serè després d'una vida plena de saviesa discreta i generositat. Queda la petjada d'un home que va ensenyar a estimar sense fer soroll." 
+audio: "/audio/relats/aixo-mai/capitol-2-episodi-6.mp3"
 ---
 <img src="/imatges/aixo_mai_capitol_02_episodi_06.png" alt="Senyor Bryson" style="width: 100%;" />
 
