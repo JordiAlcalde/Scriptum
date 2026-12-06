@@ -224,6 +224,59 @@ const currentPath = Astro.url.pathname;
   </div>
 </div>
 
+<!-- Finestra emergent de novetat: Scriptum ja s'escolta (activa fins al 31/12/2026) -->
+<div
+  id="audio-launch-modal"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="audio-launch-title"
+>
+  <div class="max-w-md w-full rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-6 sm:p-7 shadow-xl space-y-4">
+    <div class="flex items-center gap-2.5">
+      <span class="w-8 h-8 rounded-lg bg-[var(--accent)]/15 text-[var(--accent)] flex items-center justify-center text-base shrink-0">
+        🎧
+      </span>
+      <h3 id="audio-launch-title" class="font-display font-bold text-lg text-[var(--text-primary)]">
+        Novetat: Scriptum ja s'escolta!
+      </h3>
+    </div>
+
+    <div class="font-serif text-sm text-[var(--text-primary)] leading-relaxed space-y-2.5">
+      <p>
+        Ara pots escoltar en català els articles del blog i els llibres de narrativa —fins i tot amb la pantalla del mòbil bloquejada— gràcies a la tecnologia oberta del <strong>Projecte AINA</strong>.
+      </p>
+      <p class="text-[var(--text-muted)] text-xs space-y-1.5">
+        <span class="block">Trobaràs la icona <strong>🎧</strong> a tots els textos que ja disposen d'àudio.</span>
+        <a
+          id="audio-launch-more-link"
+          href="/blog/scriptum-ja-sescolta"
+          class="inline-block text-[var(--accent)] font-sans font-semibold hover:underline"
+        >
+          Llegir-ne més →
+        </a>
+      </p>
+    </div>
+
+    <div class="pt-2 flex items-center justify-end gap-2.5 font-sans text-xs flex-wrap">
+      <button
+        id="audio-launch-remind"
+        type="button"
+        class="px-4 py-2 rounded-xl border border-[var(--border-color)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-main)] transition-colors cursor-pointer"
+      >
+        Torna'm-ho a recordar
+      </button>
+      <button
+        id="audio-launch-ok"
+        type="button"
+        class="px-4 py-2 rounded-xl bg-[var(--accent)] text-white font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+      >
+        Entesos
+      </button>
+    </div>
+  </div>
+</div>
+
 <script>
   // Gestor del botó de menú mòbil
   const menuBtn = document.getElementById('mobile-menu-btn');
@@ -703,5 +756,80 @@ const currentPath = Astro.url.pathname;
   }
 
   initUpdatesChecker();
+
+  // =========================================================================
+  // AVÍS EMERGENT DE NOVETAT: SCRIPTUM JA S'ESCOLTA (actiu fins al 31/12/2026)
+  // =========================================================================
+  (function initAudioLaunchNotice() {
+    const DISMISSED_KEY = 'scriptum-audio-launch-dismissed-2026';
+    const SNOOZED_SESSION_KEY = 'scriptum-audio-launch-snoozed-2026';
+    const EXPIRES_AT = new Date(2026, 11, 31, 23, 59, 59).getTime(); // 31 de desembre de 2026
+
+    const modal = document.getElementById('audio-launch-modal');
+    const okBtn = document.getElementById('audio-launch-ok');
+    const remindBtn = document.getElementById('audio-launch-remind');
+    const moreLink = document.getElementById('audio-launch-more-link');
+    if (!modal) return;
+
+    const isTestMode = new URLSearchParams(window.location.search).get('prova-audio') === '1';
+
+    if (!isTestMode) {
+      if (Date.now() > EXPIRES_AT) return;
+      try {
+        if (localStorage.getItem(DISMISSED_KEY) === '1') return;
+        if (sessionStorage.getItem(SNOOZED_SESSION_KEY) === '1') return;
+      } catch {}
+    }
+
+    function openAudioModal() {
+      // No superposem si la finestra de novetats o la de traducció ja és oberta
+      const updatesOpen = document.getElementById('updates-modal')?.classList.contains('flex');
+      const translateOpen = document.getElementById('translate-notice-modal')?.classList.contains('flex');
+      if (!isTestMode && (updatesOpen || translateOpen)) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAudioModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function snoozeForSession() {
+      try {
+        sessionStorage.setItem(SNOOZED_SESSION_KEY, '1');
+      } catch {}
+      closeAudioModal();
+    }
+
+    okBtn?.addEventListener('click', () => {
+      if (!isTestMode) {
+        try {
+          localStorage.setItem(DISMISSED_KEY, '1');
+        } catch {}
+      }
+      closeAudioModal();
+    });
+
+    remindBtn?.addEventListener('click', snoozeForSession);
+
+    moreLink?.addEventListener('click', () => {
+      try {
+        sessionStorage.setItem(SNOOZED_SESSION_KEY, '1');
+      } catch {}
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) snoozeForSession();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('flex')) {
+        snoozeForSession();
+      }
+    });
+
+    setTimeout(openAudioModal, 350);
+  })();
 </script>
 
